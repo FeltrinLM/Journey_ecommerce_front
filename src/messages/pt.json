@@ -1,0 +1,72 @@
+{
+  "announcement": "Lançamento 02 disponível agora — frete grátis acima de R$ 250",
+  "navigation": {
+    "newDrop": "Novo drop",
+    "pieces": "Peças",
+    "story": "Manifesto",
+    "contact": "Contato",
+    "cart": "Carrinho",
+    "language": "EN",
+    "switchLanguage": "Mudar idioma para inglês",
+    "ariaLabel": "Navegação principal",
+    "openMenu": "Abrir navegação",
+    "closeMenu": "Fechar navegação"
+  },
+  "theme": {
+    "switchToDark": "Ativar modo escuro",
+    "switchToLight": "Ativar modo claro"
+  },
+  "hero": {
+    "eyebrow": "ROUPA PARA QUEM FAZ A CIDADE",
+    "titleLineOne": "SEM",
+    "titleLineTwo": "REGRAS.",
+    "description": "Peças feitas para ocupar espaço. Silhuetas amplas, atitude sem esforço e zero vontade de se encaixar.",
+    "cta": "EXPLORE O DROP 02",
+    "sideNote": "FEITO PARA DURAR. FEITO PARA VOCÊ.",
+    "imageAlt": "Modelo usando jaqueta streetwear oversized em cenário urbano",
+    "lookbook": "JOURNEY STUDIO — SÃO PAULO, 2026",
+    "index": "CAPÍTULO 02 / 04",
+    "scrollLabel": "ROLE PARA EXPLORAR"
+  },
+  "benefitsLabel": "Valores da Journey",
+  "benefits": ["Design independente", "Algodão de origem responsável", "Feito em pequenos lotes"],
+  "collection": {
+    "eyebrow": "DROP 02 · ESTOQUE LIMITADO",
+    "title": "PEÇAS EM MOVIMENTO",
+    "viewAll": "VER TUDO",
+    "filterLabel": "Filtrar produtos",
+    "filters": {"all": "Tudo", "tops": "Tops", "outerwear": "Jaquetas", "accessories": "Acessórios"},
+    "add": "ADICIONAR À SACOLA",
+    "added": "ADICIONADO",
+    "favorite": "Adicionar aos favoritos",
+    "unfavorite": "Remover dos favoritos",
+    "previousPrice": "Preço anterior"
+  },
+  "products": [
+    {"id":"boxy-tee","name":"Heavyweight Boxy Tee","category":"tops","categoryLabel":"CAMISETAS","price":189,"originalPrice":229,"badge":"MAIS VENDIDO","image":"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85","imageAlt":"Camiseta streetwear de algodão em fundo neutro"},
+    {"id":"utility-jacket","name":"Utility Work Jacket","category":"outerwear","categoryLabel":"OUTERWEAR","price":489,"originalPrice":589,"badge":"ÚLTIMAS PEÇAS","image":"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85","imageAlt":"Jaqueta utilitária urbana em tom escuro"},
+    {"id":"cargo-pants","name":"Parachute Cargo Pant","category":"bottoms","categoryLabel":"BOTTOMS","price":359,"originalPrice":null,"badge":"NOVO","image":"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85","imageAlt":"Look streetwear com calça cargo ampla"},
+    {"id":"daily-cap","name":"Everyday 6-Panel Cap","category":"accessories","categoryLabel":"ACESSÓRIOS","price":149,"originalPrice":null,"badge":"ESSENCIAL","image":"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85","imageAlt":"Boné streetwear de seis painéis"}
+  ],
+  "cart": {
+    "title": "SEU CARRINHO",
+    "close": "Fechar carrinho",
+    "emptyTitle": "Ainda está vazia.",
+    "emptyBody": "Tem muita coisa boa esperando por você.",
+    "keepShopping": "CONTINUAR EXPLORANDO",
+    "subtotal": "Subtotal",
+    "shippingThreshold": "Faltam {amount} para o frete grátis.",
+    "shippingUnlocked": "VOCÊ GARANTIU O FRETE GRÁTIS",
+    "checkout": "IR PARA O CHECKOUT",
+    "decrease": "Diminuir quantidade",
+    "increase": "Aumentar quantidade"
+  },
+  "story": {
+    "eyebrow": "NÃO É SÓ O QUE VOCÊ VESTE",
+    "title": "A RUA É DE QUEM FAZ.",
+    "body": "A Journey nasce do movimento. Criamos uniformes para quem transforma caminho em destino e não espera permissão para ser quem é.",
+    "link": "NOSSO MANIFESTO",
+    "imageAlt": "Moda urbana e streetwear em editorial independente"
+  },
+  "footer": {"tagline":"FEITO EM MOVIMENTO. VESTIDO DO SEU JEITO.","copyright":"© 2026 JOURNEY STUDIO. TODOS OS DIREITOS RESERVADOS."}
+}

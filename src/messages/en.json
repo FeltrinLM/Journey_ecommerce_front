@@ -1,0 +1,72 @@
+{
+  "announcement": "Drop 02 just landed — free shipping on orders over $100",
+  "navigation": {
+    "newDrop": "New drop",
+    "pieces": "Pieces",
+    "story": "Manifesto",
+    "contact": "Contact",
+    "cart": "Cart",
+    "language": "PT",
+    "switchLanguage": "Switch language to Portuguese",
+    "ariaLabel": "Main navigation",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation"
+  },
+  "theme": {
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
+  },
+  "hero": {
+    "eyebrow": "CLOTHES FOR THE CITY MAKERS",
+    "titleLineOne": "NO",
+    "titleLineTwo": "RULES.",
+    "description": "Pieces made to take up space. Relaxed silhouettes, effortless attitude and zero interest in fitting in.",
+    "cta": "EXPLORE DROP 02",
+    "sideNote": "BUILT TO LAST. MADE FOR YOU.",
+    "imageAlt": "Model wearing an oversized streetwear jacket in an urban setting",
+    "lookbook": "JOURNEY STUDIO — SÃO PAULO, 2026",
+    "index": "CHAPTER 02 / 04",
+    "scrollLabel": "SCROLL TO EXPLORE"
+  },
+  "benefitsLabel": "Journey values",
+  "benefits": ["Independent design", "Responsibly sourced cotton", "Made in small batches"],
+  "collection": {
+    "eyebrow": "DROP 02 · LIMITED RUN",
+    "title": "MADE TO MOVE",
+    "viewAll": "VIEW ALL",
+    "filterLabel": "Filter products",
+    "filters": {"all": "All", "tops": "Tops", "outerwear": "Outerwear", "accessories": "Accessories"},
+    "add": "ADD TO BAG",
+    "added": "ADDED",
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "previousPrice": "Previous price"
+  },
+  "products": [
+    {"id":"boxy-tee","name":"Heavyweight Boxy Tee","category":"tops","categoryLabel":"TEES","price":39,"originalPrice":49,"badge":"BEST SELLER","image":"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85","imageAlt":"Streetwear heavyweight cotton t-shirt on a neutral backdrop"},
+    {"id":"utility-jacket","name":"Utility Work Jacket","category":"outerwear","categoryLabel":"OUTERWEAR","price":99,"originalPrice":119,"badge":"LOW STOCK","image":"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85","imageAlt":"Dark utility jacket for urban streetwear"},
+    {"id":"cargo-pants","name":"Parachute Cargo Pant","category":"bottoms","categoryLabel":"BOTTOMS","price":74,"originalPrice":null,"badge":"JUST IN","image":"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85","imageAlt":"Streetwear outfit with relaxed cargo pants"},
+    {"id":"daily-cap","name":"Everyday 6-Panel Cap","category":"accessories","categoryLabel":"ACCESSORIES","price":32,"originalPrice":null,"badge":"ESSENTIAL","image":"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85","imageAlt":"Everyday six-panel streetwear cap"}
+  ],
+  "cart": {
+    "title": "YOUR CART",
+    "close": "Close bag",
+    "emptyTitle": "It's looking a little empty.",
+    "emptyBody": "There are good things waiting for you.",
+    "keepShopping": "KEEP EXPLORING",
+    "subtotal": "Subtotal",
+    "shippingThreshold": "You're {amount} away from free shipping.",
+    "shippingUnlocked": "YOU'VE UNLOCKED FREE SHIPPING",
+    "checkout": "GO TO CHECKOUT",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity"
+  },
+  "story": {
+    "eyebrow": "IT'S MORE THAN WHAT YOU WEAR",
+    "title": "THE STREETS ARE OURS.",
+    "body": "Journey is made for movement. Uniforms for those who turn every route into a destination and never wait for permission to be themselves.",
+    "link": "OUR MANIFESTO",
+    "imageAlt": "Independent streetwear fashion editorial in an urban setting"
+  },
+  "footer": {"tagline":"MADE IN MOTION. WORN YOUR WAY.","copyright":"© 2026 JOURNEY STUDIO. ALL RIGHTS RESERVED."}
+}
