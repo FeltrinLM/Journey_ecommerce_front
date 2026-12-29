@@ -1,11 +1,10 @@
-import { notFound } from "next/navigation";
-import { Storefront } from "@/components/storefront";
-import { getDictionary, hasLocale } from "@/lib/i18n";
+/** Páginas "História", "Contato" e "Peças", ainda vazias. */
+export const dynamicParams = false;
 
-export default async function LocalePage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  if (!hasLocale(locale)) notFound();
+export function generateStaticParams() {
+  return [{ section: "story" }, { section: "contact" }, { section: "pieces" }];
+}
 
-  const dictionary = await getDictionary(locale);
-  return <Storefront locale={locale} dictionary={dictionary} />;
+export default function SectionPage() {
+  return <main />;
 }

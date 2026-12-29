@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { hasLocale } from "@/lib/i18n";
+import { getDictionary, hasLocale } from "@/lib/i18n";
+import { ScrollHeader } from "@/components/scroll-header";
 import { ThemeInitializer } from "@/components/theme-initializer";
 import "../globals.css";
 
@@ -19,11 +20,14 @@ export default async function LocaleLayout({
 }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
+  const dictionary = await getDictionary(locale);
 
   return (
     <html lang={locale === "pt" ? "pt-BR" : "en"} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <ThemeInitializer />
+        {/* O header fica no layout para não ser recriado ao trocar de página. */}
+        <ScrollHeader locale={locale} dictionary={dictionary} />
         {children}
       </body>
     </html>
