@@ -1,0 +1,356 @@
+/* Usa a cor do texto atual, então funciona no tema claro e no escuro. */
+.page {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 150px 16px 16px; /* topo: espaço do header */
+  overflow: hidden;
+  touch-action: none;
+}
+
+.page button,
+.page input {
+  font: inherit;
+  color: inherit;
+}
+
+.page button {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  padding: 10px 20px;
+}
+
+.page .notice {
+  margin: 0;
+  font-size: 0.72rem;
+  text-align: center;
+  opacity: 0.65;
+}
+
+.page button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Carrossel ---------- */
+
+.viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.grid {
+  list-style: none;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  /* A largura também depende da altura, para os 4 cards sempre caberem. */
+  width: min(1200px, 100%, max(480px, (100dvh - 360px) * 3));
+  height: max-content;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/*
+ * As duas páginas andam juntas, à mesma velocidade e a uma tela de distância:
+ * nunca se sobrepõem, e nada fica semitransparente.
+ */
+.grid[data-role="enter"] {
+  animation: page-in 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.grid[data-role="exit"] {
+  animation: page-out 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.viewport[data-moving="true"] {
+  pointer-events: none;
+}
+
+@keyframes page-in {
+  from {
+    transform: translateX(calc(var(--dir) * 100vw));
+  }
+}
+
+@keyframes page-out {
+  to {
+    transform: translateX(calc(var(--dir) * -100vw));
+    visibility: hidden;
+  }
+}
+
+.card h2 {
+  margin: 12px 0 4px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.card .sizes {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  opacity: 0.6;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  border: 2px dashed color-mix(in srgb, currentColor 35%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  transition: opacity 0.15s ease 0.15s, scale 0.6s ease;
+}
+
+.face strong {
+  letter-spacing: 0.2em;
+}
+
+.face + .face {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+/* Passar o mouse mostra as costas. */
+.card:hover .face {
+  opacity: 0;
+  scale: 1.06;
+  transition-delay: 0s;
+}
+
+.card:hover .face + .face {
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+
+.tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.soldOut {
+  top: auto;
+  bottom: 10px;
+}
+
+.card[data-sold-out="true"] .face {
+  filter: brightness(0.75);
+}
+
+/* ---------- Botão e painel de filtro ---------- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls span {
+  min-width: 56px;
+  text-align: center;
+}
+
+.page .open {
+  margin-left: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(380px, 100%);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.panel[open] {
+  animation: enter 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.panel::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+@keyframes enter {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.inside {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.panelHeader,
+.panelFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-block: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.panelBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 24px 24px;
+}
+
+.panelBody fieldset {
+  border: 0;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.panelBody legend {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.groupName {
+  margin: 12px 0 4px;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: currentColor;
+}
+
+.price {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.price label {
+  flex: 1;
+  min-width: 0;
+}
+
+.price input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.panelFooter .primary {
+  border-color: currentColor;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding-top: 185px;
+  }
+
+  /* No celular, os 4 cards ficam em 2 x 2. */
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, max(220px, (100dvh - 390px) * 0.75));
+    gap: 10px;
+  }
+
+  .face strong {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  .card h2 {
+    margin-top: 6px;
+    font-size: 0.68rem;
+  }
+
+  .card p {
+    font-size: 0.75rem;
+  }
+
+  .card .sizes {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid[data-role="enter"],
+  .face {
+    animation: none;
+    transition: none;
+  }
+
+  .grid[data-role="exit"] {
+    display: none;
+  }
+
+  .panel[open] {
+    animation: none;
+  }
+}

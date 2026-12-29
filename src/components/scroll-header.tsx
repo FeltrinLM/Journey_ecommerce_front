@@ -19,7 +19,7 @@ type Arrangement = { slots: NavId[]; drop: PageId };
 type NavPositions = Map<string, { x: number; y: number }>;
 
 /** Trecho da URL de cada página. A tela inicial ("") é o novo drop. */
-const PATHS: Record<PageId, string> = { newDrop: "", story: "story", contact: "contact", pieces: "pieces" };
+const PATHS: Record<PageId, string> = { newDrop: "", story: "manifest", contact: "contact", pieces: "pieces" };
 const DEFAULT: Arrangement = { slots: ["story", "pieces", "contact", "instagram"], drop: "newDrop" };
 const NAV_KEY = "journey:nav";
 const SWAP_MS = 750;
