@@ -1,0 +1,74 @@
+/* Altura da cena = quanto de scroll a animação dura (240svh - 1 tela = 140svh). */
+.scene { position: relative; height: 240svh; }
+
+/* ---------- Header ---------- */
+.header {
+  position: fixed; top: 0; left: 50%; z-index: 20; box-sizing: border-box;
+  width: 94vw; max-width: 1400px; height: 78px; padding: 0 clamp(10px, 1.7vw, 24px);
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 18vw, 260px) minmax(0, 1fr); align-items: center;
+  opacity: 0; transform: translate3d(-50%, 100svh, 0); pointer-events: none;
+}
+.header[data-docked="true"] { pointer-events: auto; }
+.surface { position: absolute; inset: 0; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-surface); box-shadow: 0 12px 34px rgb(0 0 0 / .07); }
+.flash {
+  position: absolute; top: 50%; left: 50%; width: clamp(180px, 24vw, 340px); height: 110px;
+  border: 2px solid var(--color-primary); border-radius: 50%; opacity: 0; pointer-events: none;
+}
+.logoSlot { height: 1px; }
+.mobileOnly { display: none; }
+
+.nav {
+  position: relative; z-index: 1; min-width: 0; display: flex; align-items: center; gap: clamp(8px, 1.25vw, 19px); white-space: nowrap;
+  opacity: var(--reveal, 0);
+}
+.navLeft { justify-content: flex-end; transform: translateX(calc((1 - var(--reveal, 0)) * 60px)); }
+.navRight { justify-content: flex-start; transform: translateX(calc((1 - var(--reveal, 0)) * -60px)); }
+.link, .locale { color: var(--text-primary); font-size: 9px; font-weight: 600; letter-spacing: .075em; line-height: 1; text-decoration: none; text-transform: uppercase; }
+.link { padding-block: 10px; }
+.link:hover, .locale:hover { color: var(--color-primary); }
+.utility { display: inline-flex; align-items: center; gap: 9px; }
+.utility button { width: 30px; min-width: 30px; height: 30px; }
+.locale { min-width: 18px; text-align: center; font-size: 8px; }
+
+/* ---------- Logo ---------- */
+.logo {
+  position: fixed; top: 50svh; left: 50%; z-index: 21; pointer-events: none;
+  width: min(96vw, 1600px, calc((100svh - 48px) * 2.25));
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+}
+.entrance { transform-style: preserve-3d; animation: arrive 900ms cubic-bezier(.22, 1, .36, 1) both; }
+.logoBody { position: relative; transform-style: preserve-3d; color: var(--color-primary); }
+.front svg, .depthLayer svg { display: block; width: 100%; height: auto; overflow: visible; }
+.front { position: relative; transform: translateZ(.1px); }
+.depth { position: absolute; inset: 0; transform-style: preserve-3d; color: color-mix(in srgb, var(--color-primary) 52%, #000); }
+.depthLayer { position: absolute; inset: 0; transform: translateZ(calc(var(--i) * var(--depth, 0px) * -1)); }
+
+/* Encaixada: desliga o 3D para o navegador redesenhar o SVG no tamanho final. */
+.logo[data-flat="true"], .logo[data-flat="true"] .entrance, .logo[data-flat="true"] .logoBody { transform-style: flat; }
+.logo[data-flat="true"] .front { transform: none; }
+.logo[data-flat="true"] .entrance { animation: none; }
+
+/* Só transform: opacity aqui achataria o 3D. */
+@keyframes arrive { from { transform: scale(1.14); } to { transform: none; } }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 1020px) {
+  .header { width: 96vw; padding-inline: 10px; }
+  .link { letter-spacing: .04em; }
+}
+
+@media (max-width: 720px) {
+  .header { height: 64px; grid-template-columns: minmax(0, 1fr) 124px minmax(0, 1fr); }
+  .link { display: none; }
+  .mobileOnly { display: inline; }
+  .mobileOnly .link { display: inline; }
+  .navLeft { justify-content: flex-start; }
+  .navRight { justify-content: flex-end; }
+}
+
+/* ---------- Menos movimento: header já montado no topo ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scene { height: 110px; }
+  .entrance { animation: none; }
+}
