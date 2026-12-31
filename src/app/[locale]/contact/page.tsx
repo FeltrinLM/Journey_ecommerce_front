@@ -1,7 +1,10 @@
-export default function ContactPage() {
-  return (
-    <main style={{ minHeight: "calc(100svh - 328px)", display: "grid", placeItems: "center" }}>
-      <h1>Contact</h1>
-    </main>
-  );
+import { notFound } from "next/navigation";
+import { hasLocale } from "@/lib/i18n";
+import { ContactForm } from "@/components/contact-form";
+
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!hasLocale(locale)) notFound();
+
+  return <ContactForm locale={locale} />;
 }

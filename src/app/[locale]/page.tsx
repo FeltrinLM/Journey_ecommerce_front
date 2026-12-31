@@ -1,10 +1,10 @@
-/** Páginas "História", "Contato" e "Peças", ainda vazias. */
-export const dynamicParams = false;
+import { notFound } from "next/navigation";
+import { hasLocale } from "@/lib/i18n";
+import { DropShowcase } from "@/components/drop-showcase";
 
-export function generateStaticParams() {
-  return [{ section: "story" }, { section: "contact" }, { section: "pieces" }];
-}
+export default async function NewDropPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!hasLocale(locale)) notFound();
 
-export default function SectionPage() {
-  return <main />;
+  return <DropShowcase locale={locale} />;
 }

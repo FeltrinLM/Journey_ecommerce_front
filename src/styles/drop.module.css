@@ -1,0 +1,599 @@
+/* Usa as cores do theme.css, então acompanha o tema claro e o escuro. */
+.page {
+  position: relative;
+  z-index: 0; /* fica sempre abaixo do header */
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 7%, var(--bg-page));
+}
+
+.media img,
+.media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+  border: 2px dashed color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.placeholder strong {
+  letter-spacing: 0.25em;
+}
+
+/* ---------- 1. Filme ---------- */
+
+/* A única parte que rola: o tempo de abrir o vídeo. Depois disso o palco não se move. */
+.deck {
+  --p: 0;
+  --open: clamp(0, var(--p) / 0.7, 1);
+  --text: clamp(0, (var(--p) - 0.7) / 0.25, 1);
+  position: relative;
+  height: 220svh;
+}
+
+/* Sai suavemente, com um leve recuo, para dar lugar aos modelos. */
+.film {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.96;
+  transition: opacity 0.45s ease, scale 0.45s ease, visibility 0s 0.45s;
+}
+
+.film[data-active="true"] {
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+  transition: opacity 0.6s ease 0.25s, scale 0.6s ease 0.25s, visibility 0s 0.25s;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  transform: perspective(1200px) translateY(calc((1 - var(--open)) * 6svh))
+    rotateX(calc((1 - var(--open)) * 34deg)) scale(calc(0.56 + var(--open) * 0.44));
+}
+
+/* No vídeo o texto do placeholder vai para cima, longe do título. */
+.screen .placeholder {
+  justify-content: flex-start;
+  padding-top: 22svh;
+}
+
+.title {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: min(24vw, 34svh);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  mix-blend-mode: difference; /* legível sobre qualquer imagem */
+  pointer-events: none;
+}
+
+.title span {
+  translate: calc(var(--open) * -110vw) 0;
+}
+
+.title span + span {
+  translate: calc(var(--open) * 110vw) 0;
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 80px 6vw 6svh;
+  color: #fff;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  opacity: var(--text);
+  translate: 0 calc((1 - var(--text)) * 40px);
+}
+
+.caption h2 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3svh;
+  margin: 0;
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: calc(1 - var(--p) * 8);
+}
+
+/* ---------- 2. Modelos ---------- */
+
+.group {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 150px 16px 36px; /* topo: espaço do header */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(8px, 6vw, 140px);
+  /* Um grupo some antes de o outro aparecer: sem efeito fantasma. */
+  visibility: hidden;
+  transition: visibility 0s 0.3s;
+}
+
+.group[data-active="true"] {
+  visibility: visible;
+  transition-delay: 0.3s;
+}
+
+.look {
+  position: relative;
+  margin: 0;
+  height: min(100svh - 186px, (100vw - 14vw - 32px) / 3 * 1.78);
+  aspect-ratio: 14 / 25;
+  opacity: 0;
+  translate: 0 50px;
+  transition: opacity 0.25s ease, translate 0.3s ease;
+}
+
+.group[data-active="true"] .look {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.5s ease, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(0.3s + var(--i) * 0.1s);
+}
+
+/* O card precisa ficar por cima do modelo vizinho. */
+.look:hover,
+.look:focus-within {
+  z-index: 2;
+}
+
+/* Formas na cor da logo, sempre dentro do espaço do próprio modelo. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--color-primary);
+  pointer-events: none; /* não bloqueia o toque nas peças */
+}
+
+.areas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.look img.cutout {
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.body {
+  fill: color-mix(in srgb, var(--text-primary) 30%, #8d8580);
+  pointer-events: none;
+}
+
+.body [data-limb] {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text-primary) 30%, #8d8580);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.body [data-chair] {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* O destaque é só o contorno; ele engrossa quando a peça é apontada. */
+.areas polygon {
+  stroke: var(--text-primary);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  cursor: pointer;
+  outline: none;
+  transition: stroke-width 0.3s ease, filter 0.3s ease;
+}
+
+.areas[data-photo="true"] polygon {
+  fill: transparent;
+  stroke: #fff;
+}
+
+.areas g[data-active="true"] polygon,
+.areas polygon:focus-visible {
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px var(--text-primary));
+}
+
+.sparks {
+  pointer-events: none;
+  fill: #fff;
+}
+
+.sparks[data-light="true"] {
+  fill: var(--color-primary);
+}
+
+.sparks circle {
+  opacity: 0;
+  animation: spark 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes spark {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1);
+  }
+}
+
+.card {
+  position: absolute;
+  top: calc(var(--top) * 1%);
+  left: 76%;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 190px;
+  padding: 10px;
+  text-align: left;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(-50% + 14px);
+  transition: opacity 0.2s ease, translate 0.3s ease, visibility 0.2s;
+}
+
+.card[data-flip="true"] {
+  left: auto;
+  right: 76%;
+}
+
+.card[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 -50%;
+}
+
+.cardPhoto {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  border: 2px dashed var(--border-color);
+  background: var(--bg-surface-alt);
+}
+
+.card small {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.card h3 {
+  margin: 4px 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.card .sizes {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.counter {
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+/* ---------- 3. Peças do drop ---------- */
+
+.arrows {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.arrows button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.deck[data-paged="true"] .grid {
+  inset: 150px 0 72px;
+  width: min(1100px, 100% - 32px, max(480px, (100svh - 370px) * 3));
+}
+
+.grid {
+  position: absolute;
+  inset: 150px 0 24px;
+  margin: auto;
+  padding: 0;
+  list-style: none;
+  /* A largura também depende da altura, para os 4 cards sempre caberem. */
+  width: min(1100px, 100% - 32px, max(480px, (100svh - 310px) * 3));
+  height: max-content;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  visibility: hidden;
+  transition: visibility 0s 0.3s;
+}
+
+.grid[data-active="true"] {
+  visibility: visible;
+  transition-delay: 0.3s;
+}
+
+.grid li {
+  width: calc((100% - 60px) / 4);
+  opacity: 0;
+  translate: 0 60px;
+  transition: opacity 0.25s ease, translate 0.3s ease;
+}
+
+.grid[data-active="true"] li {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.6s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(0.3s + var(--i) * 0.1s);
+}
+
+.photo {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  border: 2px dashed var(--border-color);
+  background: var(--bg-surface);
+}
+
+.grid small {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.grid h3 {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.grid p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.grid .sizes {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 720px) {
+  .grid {
+    inset: 190px 0 12px;
+    width: min(100% - 32px, max(220px, (100svh - 430px) * 0.75));
+    gap: 10px;
+  }
+
+  .grid li {
+    width: calc((100% - 10px) / 2);
+  }
+
+  .deck[data-paged="true"] .grid {
+    inset: 190px 0 68px;
+    width: min(100% - 32px, max(220px, (100svh - 500px) * 0.75));
+  }
+
+  .photo {
+    margin-bottom: 6px;
+    font-size: 0.55rem;
+  }
+
+  .grid h3 {
+    font-size: 0.68rem;
+  }
+
+  .grid p {
+    font-size: 0.75rem;
+  }
+
+  .grid .sizes {
+    display: none;
+  }
+
+  .group {
+    padding-top: 195px;
+  }
+
+  .look {
+    height: min(100svh - 235px, 150vw);
+  }
+
+  .look:hover,
+  .look:focus-within {
+    z-index: auto;
+  }
+
+  /* No celular o card aparece embaixo do modelo (ou em cima, para calças). */
+  .card,
+  .card[data-flip="true"] {
+    top: auto;
+    right: 0;
+    bottom: 12px;
+    left: 0;
+    width: auto;
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    column-gap: 12px;
+    align-content: center;
+    translate: 0 30px;
+  }
+
+  .card[data-open="true"] {
+    translate: 0 0;
+  }
+
+  .card[data-low="true"] {
+    top: 12%;
+    bottom: auto;
+  }
+
+  .cardPhoto {
+    grid-row: span 4;
+    margin: 0;
+    font-size: 0.5rem;
+  }
+}
+
+/* Para quem reduz animações: tudo parado, em rolagem comum. */
+@media (prefers-reduced-motion: reduce) {
+  .deck {
+    height: auto;
+  }
+
+  .film {
+    position: relative;
+    height: 100svh;
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
+  }
+
+  .stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .screen {
+    position: relative;
+    height: 100svh;
+  }
+
+  .screen,
+  .title span,
+  .caption,
+  .look,
+  .grid li {
+    transform: none;
+    translate: none;
+    opacity: 1;
+  }
+
+  .title,
+  .hint,
+  .counter,
+  .arrows {
+    display: none;
+  }
+
+  .group,
+  .grid,
+  .deck[data-paged="true"] .grid {
+    position: relative;
+    inset: auto;
+    visibility: visible;
+  }
+
+  .sparks {
+    display: none;
+  }
+}

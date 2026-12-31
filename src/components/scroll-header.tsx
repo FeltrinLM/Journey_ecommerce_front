@@ -80,6 +80,8 @@ const SMOOTHING = 7; // inércia: menor = mais "pesado"
 const MIN_DURATION = 3.2;
 /** O mesmo, rolando de volta para cima. */
 const MIN_DURATION_BACK = 2.4;
+/** A partir deste ponto a animação conta como terminada e a página é liberada. */
+const DONE = 0.99;
 
 /* ---------- Posição salva (recarregar) ---------- */
 
@@ -103,6 +105,25 @@ function saveScroll() {
   } catch {
     // sem armazenamento, apenas não restaura
   }
+}
+
+/* ---------- Trava do scroll ---------- */
+
+/**
+ * Esconde tudo o que vem depois da cena, e assim a página passa a acabar junto com
+ * a animação do header. Devolve a função que mostra o conteúdo de novo.
+ * Elementos fixos (gavetas, avisos) não aumentam a página e ficam como estão.
+ */
+function hideContentAfter(scene: HTMLElement) {
+  const hidden: { element: HTMLElement; display: string }[] = [];
+  for (let node = scene; node !== document.body && node.parentElement; node = node.parentElement) {
+    for (let next = node.nextElementSibling; next; next = next.nextElementSibling) {
+      if (!(next instanceof HTMLElement) || getComputedStyle(next).position === "fixed") continue;
+      hidden.push({ element: next, display: next.style.display });
+      next.style.display = "none";
+    }
+  }
+  return () => hidden.forEach(({ element, display }) => (element.style.display = display));
 }
 
 /* ---------- Matemática ---------- */
@@ -370,8 +391,19 @@ export function ScrollHeader({ locale, dictionary }: Props) {
     let current = 0;
     let frame = 0;
     let last = 0;
+    let showContent: (() => void) | null = null; // preenchido enquanto o scroll está travado
+
+    const setLocked = (locked: boolean) => {
+      if (locked && !showContent) showContent = hideContentAfter(scene);
+      else if (!locked && showContent) {
+        showContent();
+        showContent = null;
+      }
+    };
 
     const render = (p: number) => {
+      // Vale para o que está na tela (p), não para o quanto já se rolou.
+      setLocked(p < DONE);
       const vw = document.documentElement.clientWidth;
       const vh = window.innerHeight;
       header.style.setProperty("--search", String(searchAmount.current));
@@ -528,6 +560,7 @@ export function ScrollHeader({ locale, dictionary }: Props) {
     return () => {
       cancelAnimationFrame(frame);
       frame = 0;
+      setLocked(false);
       window.removeEventListener("scroll", saveScroll);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
